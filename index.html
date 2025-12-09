@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shrabon Hassan Official</title>
+    
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&family=Great+Vibes&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* CSS অপরিবর্তিত রাখা হয়েছে */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Outfit', sans-serif; color: #ffffff; min-height: 100vh; overflow: hidden; display: flex; justify-content: center; align-items: center; position: relative; }
+        .bg-layer-bottom { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -3; background-size: 200% 200%; animation: premiumColorCycle 8s infinite step-end; }
+        .bg-layer-top { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -2; clip-path: polygon(0 0, 100% 0, 100% 40%, 0 80%); background-size: 200% 200%; animation: premiumColorCycle 8s infinite step-end; animation-delay: 2s; }
+        .bg-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; background: rgba(0, 0, 0, 0.4); backdrop-filter: blur(3px); }
+        @keyframes premiumColorCycle { 0% { background-image: linear-gradient(135deg, #000428 0%, #004e92 100%); } 25% { background-image: linear-gradient(135deg, #240b36 0%, #c31432 100%); } 50% { background-image: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%); } 75% { background-image: linear-gradient(135deg, #23074d 0%, #cc5333 100%); } 100% { background-image: linear-gradient(135deg, #000428 0%, #004e92 100%); } }
+        #flower-rain-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 50; overflow: hidden; }
+        .flower-drop { position: absolute; top: -10%; background-image: url('https://cdn-icons-png.flaticon.com/512/2926/2926306.png'); background-size: cover; opacity: 0.8; animation: fallDown 5s linear infinite, swaySide 3s ease-in-out infinite alternate; }
+        @keyframes fallDown { 0% { top: -10%; transform: rotate(0deg); } 100% { top: 110%; transform: rotate(360deg); } }
+        @keyframes swaySide { 0% { margin-left: -50px; } 100% { margin-left: 50px; } }
+        
+        /* CHANGED: Corner Flower changed to Sparkle/Star Icon (✨) */
+        .corner-flower { position: fixed; width: 150px; height: 150px; background-image: url('https://cdn-icons-png.flaticon.com/512/477/477406.png'); background-size: contain; background-repeat: no-repeat; z-index: 60; opacity: 0.9; filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.6)); animation: gentleWave 3s infinite alternate ease-in-out; }
+        
+        .cf-top-left { top: -20px; left: -20px; transform: rotate(-45deg); } .cf-top-right { top: -20px; right: -20px; transform: rotate(45deg); } .cf-bottom-left { bottom: -20px; left: -20px; transform: rotate(-135deg); } .cf-bottom-right { bottom: -20px; right: -20px; transform: rotate(135deg); }
+        @keyframes gentleWave { 0% { transform: rotate(var(--r)) scale(1); } 100% { transform: rotate(calc(var(--r) + 10deg)) scale(1.1); } }
+        #loading-screen { position: fixed; top: 0; left: 0; width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 100; transition: opacity 0.8s ease-out, visibility 0.8s; }
+        .welcome-text { font-family: 'Great Vibes', cursive; font-size: 4rem; color: #ff9a9e; text-shadow: 0 0 20px rgba(255, 154, 158, 0.8); margin-bottom: 20px; animation: fadeInDown 1s ease-out; z-index: 70; }
+        .loader-card { background: rgba(255, 255, 255, 0.08); backdrop-filter: blur(20px); padding: 50px 40px; border-radius: 30px; text-align: center; border: 1px solid rgba(255, 255, 255, 0.2); box-shadow: 0 0 60px rgba(0,0,0,0.6); width: 90%; max-width: 450px; position: relative; overflow: hidden; z-index: 70; }
+        .loader-card::before { content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 60%); animation: rotateBg 10s linear infinite; }
+        .loader-content-wrapper { position: relative; z-index: 2; }
+        .loader-logo-container { position: relative; width: 100px; height: 100px; margin: 0 auto 25px; display: flex; justify-content: center; align-items: center; }
+        .loader-ring { position: absolute; width: 100%; height: 100%; border-radius: 50%; border: 4px solid transparent; border-top-color: #ff9a9e; border-right-color: #fecfef; animation: spin 1s linear infinite; box-shadow: 0 0 15px rgba(255, 154, 158, 0.5); }
+        .loader-img { width: 80%; height: 80%; border-radius: 50%; object-fit: cover; }
+        .progress-container { width: 100%; margin-top: 25px; }
+        .progress-info { display: flex; justify-content: space-between; font-size: 1rem; margin-bottom: 10px; color: rgba(255,255,255,0.9); }
+        .progress-bg { width: 100%; height: 8px; background: rgba(255,255,255,0.1); border-radius: 10px; overflow: hidden; }
+        .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #ff9a9e, #fecfef); transition: width 0.1s linear; }
+        @keyframes spin { 100% { transform: rotate(360deg); } } @keyframes rotateBg { 100% { transform: rotate(360deg); } } @keyframes fadeInDown { from { opacity: 0; transform: translateY(-30px); } to { opacity: 1; transform: translateY(0); } }
+        #main-content { display: none; opacity: 0; width: 100%; height: 100%; justify-content: center; align-items: center; transition: opacity 1s ease-in; }
+        .main-card { background: rgba(20, 20, 30, 0.4); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 24px; padding: 40px 30px; width: 90%; max-width: 480px; text-align: center; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5); animation: floatCard 6s ease-in-out infinite; }
+        @keyframes floatCard { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+        .profile-box { position: relative; width: 170px; height: 170px; margin: 0 auto 20px; }
+        .profile-img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 4px solid rgba(255, 255, 255, 0.1); position: relative; z-index: 2; }
+        .profile-glow { position: absolute; top: -5px; left: -5px; right: -5px; bottom: -5px; border-radius: 50%; background: linear-gradient(45deg, #00e5ff, #00ff00, #ff00de, #ff0000); z-index: 1; filter: blur(15px); animation: spinGlow 4s linear infinite; }
+        @keyframes spinGlow { 100% { transform: rotate(360deg); } }
+        .name { font-size: 2.2rem; font-weight: 700; margin-bottom: 5px; color: white; }
+        .name span { background: linear-gradient(to right, #fff 20%, #00e5ff 40%, #00e5ff 60%, #fff 80%); background-size: 200% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: shine 3s linear infinite; }
+        @keyframes shine { to { background-position: 200% center; } }
+        .designation { font-size: 1rem; color: rgba(255, 255, 255, 0.8); margin-bottom: 30px; letter-spacing: 2px; text-transform: uppercase; }
+        .btn-container { display: flex; flex-direction: column; gap: 15px; }
+        .premium-btn { position: relative; text-decoration: none; color: white; display: grid; grid-template-columns: 60px 1fr; align-items: center; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.1); padding: 15px 0; border-radius: 16px; font-weight: 500; overflow: hidden; transition: 0.3s; cursor: pointer; }
+        .icon-box { display: flex; justify-content: center; align-items: center; font-size: 1.4rem; border-right: 1px solid rgba(255, 255, 255, 0.1); height: 100%; }
+        .btn-text { padding-left: 20px; text-align: left; }
+        .premium-btn:hover { transform: translateX(5px); background: rgba(255, 255, 255, 0.15); box-shadow: 0 0 20px rgba(255, 255, 255, 0.1); }
+        .premium-btn::after { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent); transform: skewX(-20deg); animation: sweep 3s infinite ease-in-out; }
+        @keyframes sweep { 0% { left: -100%; } 50%, 100% { left: 200%; } }
+        .fa-facebook-f { color: #1877F2; } .fa-tiktok { color: #fe2c55; } .fa-instagram { background: linear-gradient(45deg, #f09433, #dc2743, #bc1888); -webkit-background-clip: text; color: transparent; } .fa-youtube { color: #ff0000; } .fa-whatsapp { color: #25d366; } .fa-phone-alt { color: #00aff0; }
+        .hire-me { background: linear-gradient(90deg, #ff0080, #7928ca); border: none; display: flex; justify-content: center; gap: 10px; margin-top: 10px; }
+        .hire-me:hover { box-shadow: 0 0 25px rgba(255, 0, 128, 0.6); }
+        #toast-message { visibility: hidden; min-width: 300px; background: rgba(20, 20, 30, 0.95); backdrop-filter: blur(10px); color: #fff; text-align: center; border-radius: 12px; padding: 16px; position: fixed; z-index: 1000; left: 50%; bottom: 30px; transform: translateX(-50%); border: 1px solid rgba(255,255,255,0.2); box-shadow: 0 0 20px rgba(0,0,0,0.5); font-size: 1rem; opacity: 0; transition: opacity 0.5s, bottom 0.5s; }
+        #toast-message.show { visibility: visible; opacity: 1; bottom: 50px; }
+        footer { margin-top: 30px; font-size: 0.8rem; opacity: 0.6; }
+    </style>
+</head>
+<body>
+
+    <!-- 1. BACKGROUND SYSTEM -->
+    <div class="bg-layer-bottom"></div>
+    <div class="bg-layer-top"></div>
+    <div class="bg-overlay"></div>
+
+    <!-- 2. FLOWER RAIN CONTAINER -->
+    <div id="flower-rain-container"></div>
+
+    <!-- 3. TOAST NOTIFICATION -->
+    <div id="toast-message"></div>
+
+    <!-- 4. LOADING SCREEN -->
+    <div id="loading-screen">
+        <div id="corner-flower-container">
+            <div class="corner-flower cf-top-left" style="--r: -45deg;"></div>
+            <div class="corner-flower cf-top-right" style="--r: 45deg;"></div>
+            <div class="corner-flower cf-bottom-left" style="--r: -135deg;"></div>
+            <div class="corner-flower cf-bottom-right" style="--r: 135deg;"></div>
+        </div>
+
+        <div class="welcome-text" id="u_welcome">Welcome</div>
+        
+        <div class="loader-card">
+            <div class="loader-content-wrapper">
+                <div class="loader-logo-container">
+                    <div class="loader-ring"></div>
+                    <!-- Loader Image set to a Profile Icon/Emoji (Fixed) -->
+                    <img src="https://cdn-icons-png.flaticon.com/512/4333/4333609.png" alt="Logo" class="loader-img" id="u_img_loader">
+                </div>
+                <!-- Dynamic Name in Loader -->
+                <h2 style="font-size: 1.8rem; margin-bottom: 5px;" id="u_name_loader">Md Shrabon Hassan</h2>
+                <p style="font-size: 1rem; color: #e0e0e0;"> ভিজিট  করার জন্য অভিনন্দন  </p>
+                <div class="progress-container">
+                    <div class="progress-info">
+                        <span id="loading-status">Connecting...</span>
+                        <span style="color: #ff9a9e; font-weight:bold;" id="progress-text">0%</span>
+                    </div>
+                    <div class="progress-bg">
+                        <div class="progress-fill" id="progress-fill"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. MAIN CONTENT -->
+    <div id="main-content">
+        <div class="main-card">
+            <div class="profile-box">
+                <div class="profile-glow"></div>
+                <!-- Main Profile Image set to a Profile Icon/Emoji (Fixed) -->
+                <img src="https://cdn-icons-png.flaticon.com/512/4333/4333609.png" alt="Profile" class="profile-img" id="u_img">
+            </div>
+            <!-- Main Name & Designation -->
+            <h1 class="name"><span id="u_name">Md Shrabon Hassan</span></h1>
+            <p class="designation" id="u_designation">Content Creator & Editor</p>
+            
+            <!-- Dynamic Button Container -->
+            <div class="btn-container" id="u_btn_container">
+                <!-- Buttons will be loaded from Firebase here -->
+            </div>
+            
+            <footer>
+                ©  Shrabon Hassan
+            </footer>
+        </div>
+    </div>
+
+    <!-- FIREBASE & LOGIC SCRIPT -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+
+        // Firebase Config
+        const firebaseConfig = {
+          apiKey: "AIzaSyACkE958dTPiq5caiXFXS3O19kG7Rho__U",
+          authDomain: "my-web-84fa0.firebaseapp.com",
+          databaseURL: "https://my-web-84fa0-default-rtdb.firebaseio.com",
+          projectId: "my-web-84fa0",
+          storageBucket: "my-web-84fa0.firebasestorage.app",
+          messagingSenderId: "187938037812",
+          appId: "1:187938037812:web:d484f10a3a7c3eae8aea61"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getDatabase(app);
+
+        // Global variable for Hire Link and Msg
+        let hireLinkGlobal = "#";
+        let hireMsgGlobal = "";
+
+        // --- FETCH & UPDATE UI ---
+        const dataRef = ref(db, 'portfolioData');
+        onValue(dataRef, (snapshot) => {
+            const data = snapshot.val();
+            if (data) {
+                // Update Text only, NOT the image
+                document.getElementById('u_name').innerText = data.name || "Md Shrabon Hassan";
+                document.getElementById('u_name_loader').innerText = data.name || "Md Shrabon Hassan";
+                document.getElementById('u_designation').innerText = data.designation || "Content Creator";
+                document.getElementById('u_welcome').innerText = data.welcomeText || "Welcome";
+                
+                // *** Image Update Logic Removed to Keep the Emoji Fixed ***
+
+                // Update Globals for Hire Me
+                hireLinkGlobal = data.hireLink || "#";
+                hireMsgGlobal = data.hireMsg || "Hello!";
+                document.getElementById('toast-message').innerText = hireMsgGlobal;
+
+                // Handle Settings (Flowers)
+                if(data.settings) {
+                    const rainContainer = document.getElementById('flower-rain-container');
+                    const cornerContainer = document.getElementById('corner-flower-container');
+                    
+                    if(!data.settings.flowers) {
+                        rainContainer.style.display = 'none';
+                    } else {
+                        rainContainer.style.display = 'block';
+                    }
+
+                    if(!data.settings.corners) {
+                        cornerContainer.style.display = 'none';
+                    } else {
+                        cornerContainer.style.display = 'block';
+                    }
+                }
+
+                // Update Buttons
+                const container = document.getElementById('u_btn_container');
+                container.innerHTML = ''; // Clear old buttons
+                
+                if(data.buttons) {
+                    data.buttons.forEach(btn => {
+                        const a = document.createElement('a');
+                        a.href = btn.link;
+                        a.className = 'premium-btn';
+                        a.target = "_blank";
+                        a.innerHTML = `
+                            <div class="icon-box"><i class="${btn.icon}"></i></div>
+                            <div class="btn-text">${btn.name}</div>
+                        `;
+                        container.appendChild(a);
+                    });
+                }
+
+                // Always append HIRE ME button at the end
+                const hireBtn = document.createElement('a');
+                hireBtn.href = "#";
+                hireBtn.className = "premium-btn hire-me";
+                hireBtn.id = "hireBtn";
+                hireBtn.innerHTML = `HIRE ME <i class="fas fa-arrow-right"></i>`;
+                hireBtn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    window.open(hireLinkGlobal, '_blank');
+                    showToast();
+                });
+                container.appendChild(hireBtn);
+            }
+        });
+
+        // --- EXISTING ANIMATION LOGIC (UNCHANGED) ---
+        function createFallingFlowers() {
+            const container = document.getElementById('flower-rain-container');
+            // Only create if container is visible (checked via CSS/Settings)
+            if(window.getComputedStyle(container).display === 'none') return;
+
+            const flowerCount = 20; 
+            for(let i=0; i<flowerCount; i++) {
+                setTimeout(() => {
+                    const flower = document.createElement('div');
+                    flower.classList.add('flower-drop');
+                    flower.style.left = Math.random() * 100 + 'vw';
+                    const size = Math.random() * 20 + 15; 
+                    flower.style.width = size + 'px';
+                    flower.style.height = size + 'px';
+                    const duration = Math.random() * 3 + 3; 
+                    flower.style.animationDuration = `${duration}s, 3s`;
+                    container.appendChild(flower);
+                    setTimeout(() => { flower.remove(); }, duration * 1000);
+                }, i * 200); 
+            }
+        }
+        let flowerInterval = setInterval(createFallingFlowers, 1500);
+        createFallingFlowers();
+
+        const loaderScreen = document.getElementById('loading-screen');
+        const mainContent = document.getElementById('main-content');
+        const progressFill = document.getElementById('progress-fill');
+        const progressText = document.getElementById('progress-text');
+        const loadingStatus = document.getElementById('loading-status');
+        
+        let counter = 0;
+        const loadSpeed = 40; 
+
+        let interval = setInterval(() => {
+            counter++;
+            progressText.innerText = counter + '%';
+            progressFill.style.width = counter + '%';
+
+            if(counter === 30) loadingStatus.innerText = "Arranging flowers...";
+            if(counter === 60) loadingStatus.innerText = "Welcoming you...";
+            if(counter === 90) loadingStatus.innerText = "Just a moment...";
+
+            if (counter >= 100) {
+                clearInterval(interval);
+                loadingStatus.innerText = "Welcome!";
+                clearInterval(flowerInterval);
+                setTimeout(() => {
+                    loaderScreen.style.opacity = '0';
+                    loaderScreen.style.visibility = 'hidden';
+                    document.getElementById('flower-rain-container').innerHTML = '';
+                    mainContent.style.display = 'flex';
+                    setTimeout(() => {
+                        mainContent.style.opacity = '1';
+                        document.body.style.overflow = 'auto';
+                    }, 100);
+                }, 800);
+            }
+        }, loadSpeed);
+
+        function showToast() {
+            const toast = document.getElementById('toast-message');
+            toast.className = "show";
+            setTimeout(function(){ 
+                toast.className = toast.className.replace("show", ""); 
+            }, 4000);
+        }
+    </script>
+</body>
+</html>
